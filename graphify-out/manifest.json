@@ -336,9 +336,9 @@
     "semantic_hash": ""
   },
   "features/slide/repository/slideRepository.js": {
-    "mtime": 1796049386.6491287,
-    "seen": 1796050863.0781035,
-    "ast_hash": "0e9b12fe07adc54129b3486efe347e1b",
+    "mtime": 1796057088.55091,
+    "seen": 1796057094.35983,
+    "ast_hash": "1da41afc5959e640f202a45b304ebe61",
     "semantic_hash": ""
   },
   "features/slide/routes/slideRoute.js": {
@@ -468,9 +468,9 @@
     "semantic_hash": ""
   },
   "server.js": {
-    "mtime": 1789385041.6806622,
-    "seen": 1796050863.0781806,
-    "ast_hash": "71e5033e29a664ef59114282a1a3d399",
+    "mtime": 1796056772.1351452,
+    "seen": 1796056859.9554527,
+    "ast_hash": "6f1d1f5507d2dfa57bdf77903d12b875",
     "semantic_hash": ""
   },
   "skills-lock.json": {
@@ -2208,9 +2208,9 @@
     "semantic_hash": ""
   },
   "_bmad-output/deferred-work.md": {
-    "mtime": 1796051246.7957485,
-    "seen": 1796051261.6607018,
-    "ast_hash": "c064415f09e34057559949ee75cccea4",
+    "mtime": 1796051893.1946268,
+    "seen": 1796056859.956286,
+    "ast_hash": "f160dac5aeb1c27a96bdc46f933d5794",
     "semantic_hash": ""
   },
   "_bmad-output/plan-auto-refresh-token.md": {
@@ -2220,9 +2220,57 @@
     "semantic_hash": ""
   },
   "_bmad-output/plan-restaurar-sessao-no-reload.md": {
-    "mtime": 1796051668.5190387,
-    "seen": 1796051743.6759923,
-    "ast_hash": "589efad9c7e5b58c2de7ef785b66de04",
+    "mtime": 1796051893.1870835,
+    "seen": 1796056859.9562964,
+    "ast_hash": "c7345552f000074af7002e70fa7060af",
+    "semantic_hash": ""
+  },
+  "core/jobs/slideCleanupJob.js": {
+    "mtime": 1796056772.1095428,
+    "seen": 1796056859.955358,
+    "ast_hash": "71b17c700e8279ee3a72a25ba7eb3833",
+    "semantic_hash": ""
+  },
+  "features/slide/service/slideCleanupService.js": {
+    "mtime": 1796056853.9560728,
+    "seen": 1796056859.955398,
+    "ast_hash": "2fde962ba08e6c0abdca3f3ac7cd208c",
+    "semantic_hash": ""
+  },
+  "tests/slideCleanup.test.js": {
+    "mtime": 1796056853.9562628,
+    "seen": 1796056859.9554653,
+    "ast_hash": "4764f8925f31ff48525a75a4e85b8abc",
+    "semantic_hash": ""
+  },
+  "_bmad-output/plan-auto-remover-slides-expirados.md": {
+    "mtime": 1796056867.0755534,
+    "seen": 1796057094.3613355,
+    "ast_hash": "81c34f3b3f2387942d2fe063694d1a94",
+    "semantic_hash": ""
+  },
+  "core/cache/memoryCache.js": {
+    "mtime": 1796056961.1435542,
+    "seen": 1796057094.3597639,
+    "ast_hash": "91f39b396c2ef81f4075d384c449ff95",
+    "semantic_hash": ""
+  },
+  "tests/slideCache.test.js": {
+    "mtime": 1796057088.5514584,
+    "seen": 1796057094.3599536,
+    "ast_hash": "177de1e2f881a58bf1f51d70cd3d9f03",
+    "semantic_hash": ""
+  },
+  "_bmad-output/plan-cache-slides.md": {
+    "mtime": 1796056990.7139268,
+    "seen": 1796057094.3613417,
+    "ast_hash": "45b994096bd35fb8f2a7738b18b34b53",
+    "semantic_hash": ""
+  },
+  "docs/documentacao-tecnica.md": {
+    "mtime": 1796057080.39979,
+    "seen": 1796057094.3613522,
+    "ast_hash": "f3256dd41934f1c031c7bc3c03fe5664",
     "semantic_hash": ""
   }
 }
