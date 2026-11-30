@@ -17,6 +17,11 @@ exports.rotateTokenAtomic = async (oldToken) => {
   );
 };
 
+//Função para buscar um token pelo valor, sem filtro de validade (usado para detectar reuso)
+exports.findByToken = async (token) => {
+  return await RefreshTokenModel.findOne({ token });
+};
+
 //Função para marcar qual token substituiu o token revogado
 exports.setReplacedToken = async (oldToken, newToken) => {
   return await RefreshTokenModel.updateOne(

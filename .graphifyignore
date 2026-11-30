@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+.next/
+.git/
+.obsidian/
+_bmad/
+.bmad-core/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+*.min.js
+*.map

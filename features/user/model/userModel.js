@@ -18,6 +18,12 @@ const userSchema = new Schema({
     type: String,
     required: true,
   },
+  role: {
+    type: String,
+    enum: ["viewer", "editor", "admin"],
+    default: "viewer",
+    required: true,
+  },
 });
 
 module.exports = model("User", userSchema);

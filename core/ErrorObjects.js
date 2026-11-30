@@ -21,3 +21,9 @@ exports.passwordsDontMatch = () => {
   error.status = 401;
   return error;
 };
+
+exports.forbidden = () => {
+  const error = new Error("Acesso não permitido para este papel");
+  error.status = 403;
+  return error;
+};

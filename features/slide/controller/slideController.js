@@ -1,5 +1,12 @@
 const storageService = require("../../../core/storage/storageService");
 const slideService = require("../service/slideService");
+const { ReorderSchema } = require("../schema/slideSchema");
+
+const parseBoolean = (value) => {
+  if (value === "true") return true;
+  if (value === "false") return false;
+  return value;
+};
 
 exports.createSlide = async (req, res, next) => {
   const file = req.file;
@@ -57,15 +64,35 @@ exports.getActiveSlides = async (req, res, next) => {
 
 exports.updateSlide = async (req, res, next) => {
   const id = req.params.id;
-  const newData = req.body;
+  const body = req.body;
+  const file = req.file;
 
   try {
-    const newSlide = await slideService.updateSlide({ id, ...newData });
-    
-    res.status(201).json({
+    const existingSlide = await slideService.getSlideById(id);
+
+    let mediaUrl;
+    if (file) {
+      mediaUrl = await storageService.createSlide({ buffer: file.buffer, type: file.mimetype });
+    }
+
+    const updatedSlide = await slideService.updateSlide({
+      id,
+      title: body.title,
+      mediaType: body.mediaType,
+      isEnabled: parseBoolean(body.isEnabled),
+      startAt: body.startAt,
+      endAt: body.endAt,
+      mediaUrl,
+    });
+
+    if (file) {
+      await storageService.deleteSlide({ existingSlide });
+    }
+
+    res.status(200).json({
       success: true,
       message: "Slide atualizado com sucesso",
-      data: newSlide,
+      data: updatedSlide,
     });
   } catch (err) {
     next(err);
@@ -86,6 +113,33 @@ exports.deleteSlide = async (req, res, next) => {
       success: true,
       message: "Slide excluído",
       data: deletedSlide,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.reorderSlides = async (req, res, next) => {
+  const body = req.body;
+
+  try {
+    const validatedData = ReorderSchema.safeParse(body);
+    if (!validatedData.success) {
+      const errors = validatedData.error.issues.map((issue) => issue.message);
+
+      const error = {
+        message: errors,
+        status: 400,
+      };
+      throw error;
+    }
+
+    const slides = await slideService.reorderSlides(validatedData.data.order);
+
+    res.status(200).json({
+      success: true,
+      message: "Slides reordenados com sucesso",
+      data: slides,
     });
   } catch (err) {
     next(err);

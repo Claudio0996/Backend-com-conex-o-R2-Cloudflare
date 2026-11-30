@@ -38,6 +38,17 @@ exports.rotateToken = async (oldToken) => {
   const rotatedToken = await RefreshTokenRepository.rotateTokenAtomic(oldToken);
 
   if (!rotatedToken) {
+    // Reuse detection: só é sinal de replay quando o token já foi SUBSTITUÍDO por uma
+    // rotação legítima (replacedBy preenchido) — aí sim alguém usou um token que já tinha
+    // sido trocado por um mais novo. Um token revogado por login em outro dispositivo ou
+    // logout manual (replacedBy continua null) é só uma sessão antiga ficando inválida,
+    // não um ataque — tratar isso como reuso revogaria sessões novas e legítimas.
+    const existingToken = await RefreshTokenRepository.findByToken(oldToken);
+
+    if (existingToken && existingToken.revokedAt && existingToken.replacedBy) {
+      await RefreshTokenRepository.revokeAllByUser(existingToken.userId);
+    }
+
     const error = invalidToken();
     throw error;
   }

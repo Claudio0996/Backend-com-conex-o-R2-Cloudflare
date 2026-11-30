@@ -17,4 +17,8 @@ const SlideSchema = zod
     }
   });
 
-module.exports = { SlideSchema };
+const ReorderSchema = zod.object({
+  order: zod.array(zod.string().min(1, "Id de slide inválido")).min(1, "Lista de ordenação vazia"),
+});
+
+module.exports = { SlideSchema, ReorderSchema };

@@ -16,6 +16,7 @@ exports.registerUser = async ({ userName, email, password }) => {
   const accessToken = await AccessTokenService.generateAccessToken({
     userId: createdUser._id,
     userName: createdUser.userName,
+    role: createdUser.role,
   });
   const refreshToken = await RefreshTokenService.createToken(createdUser._id);
 
@@ -47,6 +48,7 @@ exports.loginUser = async ({ email, password }) => {
   const accessToken = await AccessTokenService.generateAccessToken({
     userId: existingUser._id,
     userName: existingUser.userName,
+    role: existingUser.role,
   });
   await RefreshTokenService.revokeAllToken(existingUser._id);
   const refreshToken = await RefreshTokenService.createToken(existingUser._id);
@@ -60,9 +62,14 @@ exports.loginUser = async ({ email, password }) => {
 };
 
 exports.refreshSession = async ({ oldRefreshToken }) => {
-  const { userId, userName, newToken } = await RefreshTokenService.rotateToken(oldRefreshToken);
+  const { userId, newToken } = await RefreshTokenService.rotateToken(oldRefreshToken);
+  const user = await UserService.findById({ id: userId });
 
-  const accessToken = await AccessTokenService.generateAccessToken({ userId, userName });
+  const accessToken = await AccessTokenService.generateAccessToken({
+    userId,
+    userName: user.userName,
+    role: user.role,
+  });
 
   return {
     token: accessToken,

@@ -5,6 +5,7 @@ const cookieParser = require("cookie-parser");
 
 const slideRoute = require("./features/slide/routes/slideRoute");
 const authRoute = require("./features/auth/routes/authRoute");
+const userRoute = require("./features/user/routes/userRoute");
 const { errorMiddleware } = require("./middlewares/errorMiddleware");
 
 const app = express();
@@ -24,6 +25,7 @@ app.use(
 
 app.use(slideRoute);
 app.use(authRoute);
+app.use(userRoute);
 app.use(errorMiddleware);
 
 module.exports = { app };

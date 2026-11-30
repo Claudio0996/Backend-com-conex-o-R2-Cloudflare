@@ -21,3 +21,11 @@ exports.findById = async ({ id }) => {
 exports.findUserWithPassowrd = async ({ email }) => {
   const userData = await User.findOne({ email }).select("userName email passwordHash");
 };
+
+exports.listUsers = async () => {
+  return await User.find().select("userName email role");
+};
+
+exports.updateRole = async ({ id, role }) => {
+  return await User.findByIdAndUpdate(id, { role }, { new: true }).select("userName email role");
+};

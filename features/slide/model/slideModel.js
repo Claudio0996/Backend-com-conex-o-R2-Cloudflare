@@ -27,10 +27,15 @@ const slideSchema = new Schema(
       type: Date,
       required: true,
     },
+    order: {
+      type: Number,
+      required: true,
+    },
   },
   { timestamps: true },
 );
 
 slideSchema.index({ startAt: 1, endAt: 1, isEnabled: 1 });
+slideSchema.index({ order: 1 });
 
 module.exports = model("Slide", slideSchema);

@@ -25,4 +25,8 @@ const refreshSchema = zod.object({
   refreshToken: zod.string(),
 });
 
-module.exports = { registerSchema, loginSchema, refreshSchema };
+const updateRoleSchema = zod.object({
+  role: zod.enum(["viewer", "editor", "admin"], "Papel inválido"),
+});
+
+module.exports = { registerSchema, loginSchema, refreshSchema, updateRoleSchema };
