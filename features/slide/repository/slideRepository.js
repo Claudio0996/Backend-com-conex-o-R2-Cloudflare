@@ -50,8 +50,22 @@ exports.reorderSlides = async (orderedIds) => {
     updateOne: {
       filter: { _id: id },
       update: { $set: { order: index } },
+      // Reordenar não é edição de conteúdo: não mexe no updatedAt, que a limpeza de expirados usa.
+      timestamps: false,
     },
   }));
 
   await Slide.bulkWrite(bulkOps);
+};
+
+// Slides expirados (endAt) e sem edição (updatedAt) antes do corte: candidatos à remoção automática.
+const staleFilter = (cutoff) => ({ endAt: { $lt: cutoff }, updatedAt: { $lt: cutoff } });
+
+exports.findStaleExpired = async (cutoff) => {
+  return await Slide.find(staleFilter(cutoff)).lean();
+};
+
+// Repete o filtro no delete: se alguém reativou o slide depois da busca, ele não é apagado.
+exports.deleteStaleById = async (id, cutoff) => {
+  return await Slide.findOneAndDelete({ _id: id, ...staleFilter(cutoff) });
 };
