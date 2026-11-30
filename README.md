@@ -4,6 +4,10 @@ Backend em Node.js para gerenciamento de **slides de mídia** e **autenticação
 
 ---
 
+> Para entender o fluxo interno (autenticação, slides, cache e limpeza automática), veja a [documentação técnica](docs/documentacao-tecnica.md).
+
+---
+
 ## Tecnologias
 
 | Pacote | Uso |
