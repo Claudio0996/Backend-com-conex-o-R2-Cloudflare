@@ -90,13 +90,14 @@ exports.refreshSession = async (req, res, next) => {
       throw error;
     }
     const data = await authService.refreshSession({ oldRefreshToken });
-    const { token } = data;
+    const { user, token } = data;
 
     sendRefreshCookie(res, data.refreshToken, data.expiration);
 
     res.status(200).json({
       success: true,
       data: {
+        user,
         token,
       },
       message: "Token atualizado com sucesso",

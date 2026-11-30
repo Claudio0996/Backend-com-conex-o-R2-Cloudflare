@@ -3,7 +3,7 @@ const UserService = require("../../user/service/userService");
 const RefreshTokenService = require("../../token/service/refreshTokenService");
 const AccessTokenService = require("./accessTokenService");
 
-const { notExistingUser, passwordsDontMatch } = require("../../../core/ErrorObjects");
+const { notExistingUser, passwordsDontMatch, invalidToken } = require("../../../core/ErrorObjects");
 
 exports.registerUser = async ({ userName, email, password }) => {
   const createdUser = await UserService.createUser({
@@ -65,6 +65,14 @@ exports.refreshSession = async ({ oldRefreshToken }) => {
   const { userId, newToken } = await RefreshTokenService.rotateToken(oldRefreshToken);
   const user = await UserService.findById({ id: userId });
 
+  // Usuário apagado depois do login: a sessão não pode continuar.
+  if (!user) {
+    await RefreshTokenService.revokeAllToken(userId);
+    throw invalidToken();
+  }
+
+  const { passwordHash, ...safeUser } = user.toObject();
+
   const accessToken = await AccessTokenService.generateAccessToken({
     userId,
     userName: user.userName,
@@ -72,6 +80,7 @@ exports.refreshSession = async ({ oldRefreshToken }) => {
   });
 
   return {
+    user: safeUser,
     token: accessToken,
     refreshToken: newToken.token,
     expiration: newToken.expiresAt,

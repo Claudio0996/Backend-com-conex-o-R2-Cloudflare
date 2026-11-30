@@ -7,3 +7,6 @@
 - source_plan: `_bmad-output/plan-auto-refresh-token.md`
   summary: `authMiddleware` não valida o esquema do header Authorization (aceita `Basic <jwt>` ou `Token <jwt>` como Bearer).
   evidence: pré-existente, `req.headers.authorization.split(" ")[1]` sem checar o prefixo `Bearer`.
+- source_plan: `_bmad-output/plan-restaurar-sessao-no-reload.md`
+  summary: No front, a restauração de sessão trata qualquer falha (rede, 5xx, timeout) como "sem sessão" e manda o usuário para o login mesmo com cookie de refresh válido.
+  evidence: `PrivateRoute.jsx` faz `.catch(() => RESTORE_FAILED)` para toda rejeição; só um 401 de /auth/refresh significa sessão inválida. Precisa distinguir 401 e decidir retry/mensagem.

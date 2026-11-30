@@ -45,7 +45,8 @@ beforeEach(() => {
   RefreshTokenRepository.save = async (doc) => doc;
   RefreshTokenRepository.setReplacedToken = async () => ({});
   RefreshTokenRepository.revokeAllByUser = async () => ({ modifiedCount: 0 });
-  UserService.findById = async () => ({ userName: "Teste", role: "editor" });
+  const user = { _id: userId, userName: "Teste", email: "t@t.com", role: "editor", passwordHash: "hash" };
+  UserService.findById = async () => ({ ...user, toObject: () => ({ ...user }) });
 });
 
 test("refresh válido: 200, novo access token e novo cookie", async () => {
@@ -57,6 +58,24 @@ test("refresh válido: 200, novo access token e novo cookie", async () => {
   assert.ok(res.cookies.refreshToken.value);
   assert.notStrictEqual(res.cookies.refreshToken.value, "valido");
   assert.strictEqual(res.cookies.refreshToken.options.httpOnly, true);
+  assert.strictEqual(res.body.data.user.userName, "Teste");
+  assert.strictEqual(res.body.data.user.role, "editor");
+  assert.strictEqual(res.body.data.user.passwordHash, undefined);
+});
+
+test("refresh de usuário apagado: 401 e sessões revogadas", async () => {
+  let revokedFor = null;
+  UserService.findById = async () => null;
+  RefreshTokenRepository.revokeAllByUser = async (id) => {
+    revokedFor = id;
+    return { modifiedCount: 1 };
+  };
+
+  const { res, nextArg } = await callRefresh({ refreshToken: "valido" });
+
+  assert.strictEqual(nextArg.status, 401);
+  assert.strictEqual(res.cookies.refreshToken, undefined);
+  assert.strictEqual(revokedFor, userId);
 });
 
 test("refresh com cookie expirado ou revogado: 401", async () => {
