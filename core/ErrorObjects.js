@@ -4,6 +4,12 @@ exports.invalidToken = () => {
   return error;
 };
 
+exports.tokenExpired = () => {
+  const error = new Error("Token expirado");
+  error.status = 401;
+  return error;
+};
+
 exports.existingUser = () => {
   const error = new Error("Usuário já existe");
   error.status = 401;
