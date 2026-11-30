@@ -1,0 +1,7 @@
+[core.knowledge_sources.graphify]
+kind = "cli"
+target = "graphify"
+tool = "graphify"
+scope = ["codebase structure: god nodes, communities, cross-file relationships (graphify-out/)"]
+guidance = "Before the first grep or source-file read for a codebase question, run `graphify query \"<question>\"`; use `graphify path \"<A>\" \"<B>\"` for relationships, `graphify explain \"<concept>\"` for concepts and `graphify section \"<heading>\"` for Markdown sections. Read raw files only for lines the graph located. After modifying code, run `graphify update .`. Include this rule in every subagent prompt that explores code."
+mode = "active"
